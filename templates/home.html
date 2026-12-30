@@ -1,0 +1,25 @@
+{% extends "index.html" %}
+{% block content %}
+<section class="py-5 col-lg-7">
+  <h1 class="display-4 fw-bold">College Management System</h1>
+  <p class="lead text-secondary">Manage student records, search instantly and see live statistics in one place.</p>
+  <a class="btn btn-primary btn-lg"
+     href="{{ url_for('dashboard') if session.username else url_for('login') }}">
+    {{ 'Open Dashboard' if session.username else 'Get Started' }}
+  </a>
+</section>
+<div class="row g-4">
+  {% for icon, title, text in [
+      ('📋', 'Student Records', 'Add, view, update and delete records.'),
+      ('🔍', 'Search and Filter', 'Find students by name, USN, department or semester.'),
+      ('📊', 'Analytics', 'Department and semester charts.')] %}
+  <div class="col-md-4">
+    <div class="glass lift p-4 h-100 fade-up" style="animation-delay: {{ loop.index * 0.2 }}s">
+      <div class="fs-1">{{ icon }}</div>
+      <h5>{{ title }}</h5>
+      <p class="text-secondary mb-0">{{ text }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

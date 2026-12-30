@@ -1,0 +1,64 @@
+{% extends "index.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4">Analytics Dashboard</h2>
+<div class="row g-4">
+  {% for label, value in [('Total Students', total),
+                          ('Departments', dept_labels|length),
+                          ('Active Semesters', sem_counts|select|list|length)] %}
+  <div class="col-md-4">
+    <div class="glass lift p-4">
+      <div class="text-secondary">{{ label }}</div>
+      <div class="display-5 fw-bold counter" data-value="{{ value }}">{{ value }}</div>
+    </div>
+  </div>
+  {% endfor %}
+  <div class="col-lg-5">
+    <div class="glass p-4 h-100">
+      <h5>Department-wise Distribution</h5>
+      <canvas id="deptChart"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="glass p-4 h-100">
+      <h5>Semester-wise Statistics</h5>
+      <canvas id="semChart"></canvas>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  Chart.defaults.color = "#cfd8ea";
+  new Chart(document.getElementById("deptChart"), {
+    type: "doughnut",
+    data: {
+      labels: {{ dept_labels|tojson }},
+      datasets: [{ data: {{ dept_counts|tojson }},
+        backgroundColor: ["#0d6efd", "#20c997", "#ffc107", "#dc3545", "#6f42c1"] }]
+    },
+    options: { animation: { duration: 1500 }, plugins: { legend: { position: "bottom" } } }
+  });
+  new Chart(document.getElementById("semChart"), {
+    type: "bar",
+    data: {
+      labels: {{ sem_labels|tojson }},
+      datasets: [{ label: "Students", data: {{ sem_counts|tojson }},
+        backgroundColor: "#0d6efd", borderRadius: 8 }]
+    },
+    options: { animation: { duration: 1500 },
+      scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+  });
+
+  document.querySelectorAll(".counter").forEach(el => {
+    const target = Number(el.dataset.value), start = performance.now();
+    function step(now) {
+      const progress = Math.max(0, Math.min((now - start) / 1000, 1));
+      el.textContent = Math.round(target * progress);
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+</script>
+{% endblock %}

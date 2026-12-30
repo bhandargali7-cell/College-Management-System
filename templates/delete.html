@@ -1,0 +1,19 @@
+{% extends "index.html" %}
+{% block title %}Delete Student{% endblock %}
+{% block content %}
+<div class="row justify-content-center py-5">
+  <div class="col-md-6">
+    <div class="glass p-4 text-center border-danger">
+      <div class="display-3">⚠️</div>
+      <h3>Delete this student?</h3>
+      <p class="mb-1"><strong>{{ s.name }}</strong> ({{ s.usn }})</p>
+      <p class="text-secondary">{{ s.department }}, Semester {{ s.semester }}. This cannot be undone.</p>
+      <form method="post" class="d-flex justify-content-center gap-3">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="btn btn-danger">Yes, delete</button>
+        <a class="btn btn-outline-light" href="{{ url_for('view_students') }}">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

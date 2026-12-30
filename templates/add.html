@@ -1,0 +1,33 @@
+{% extends "index.html" %}
+{% block title %}Student Form{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <form method="post" class="glass p-4 row g-3 mx-0">
+      <h2>{% block heading %}Add Student{% endblock %}</h2>
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <div class="col-md-6"><label class="form-label">USN</label>
+        <input class="form-control" name="usn" value="{{ s.usn }}" required></div>
+      <div class="col-md-6"><label class="form-label">Name</label>
+        <input class="form-control" name="name" value="{{ s.name }}" required></div>
+      <div class="col-md-6"><label class="form-label">Email</label>
+        <input type="email" class="form-control" name="email" value="{{ s.email }}" required></div>
+      <div class="col-md-6"><label class="form-label">Phone</label>
+        <input class="form-control" name="phone" value="{{ s.phone }}" pattern="[0-9]{10}" title="10 digits" required></div>
+      <div class="col-md-6"><label class="form-label">Department</label>
+        <select class="form-select" name="department" required>
+          <option value="">Select</option>
+          {% for d in departments %}<option {% if s.department == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+        </select></div>
+      <div class="col-md-6"><label class="form-label">Semester</label>
+        <input type="number" class="form-control" name="semester" min="1" max="8" value="{{ s.semester }}" required></div>
+      <div class="col-12"><label class="form-label">Address</label>
+        <textarea class="form-control" name="address" rows="3">{{ s.address }}</textarea></div>
+      <div class="col-12">
+        <button class="btn btn-primary">{% block button %}Add Student{% endblock %}</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('view_students') }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
